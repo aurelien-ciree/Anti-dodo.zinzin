@@ -39,3 +39,4 @@ function newChallenge(){let a,b,key;do{a=rand(10,99);b=rand(10,99);key=[a,b].sor
 $('sleep').addEventListener('click',()=>{if(!['running','alarm'].includes(state))return;unlockAudio().then(ok=>{if(ok&&state==='alarm')startBell()});$('feedback').textContent='';newChallenge();dialog.showModal()});$('cancel').addEventListener('click',()=>dialog.close());
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'){tick();keepAwake()}});window.addEventListener('pageshow',tick);setInterval(tick,200);show();
 </script></body></html>
+<!-- Initial deployment -->
