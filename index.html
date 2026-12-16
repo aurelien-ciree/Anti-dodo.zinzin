@@ -1,42 +1,784 @@
 <!doctype html>
 <html lang="fr">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="robots" content="noindex,nofollow,noarchive"><meta name="theme-color" content="#0a0e13">
-<title>anti-dodo.zinzin</title>
-<style>
-:root{color-scheme:dark;--bg:#0a0e13;--panel:#10171e;--line:#253440;--fg:#dce9ef;--muted:#91a5b4;--green:#57f8a6;--red:#ff6677;--mono:ui-monospace,SFMono-Regular,Consolas,'Liberation Mono',monospace}*{box-sizing:border-box}body{margin:0;min-height:100svh;background:radial-gradient(ellipse at 50% 0,#15252c,transparent 65%),var(--bg);color:var(--fg);font-family:var(--mono);display:grid;place-items:center;padding:24px 16px}main{width:min(100%,570px)}header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 16px}.brand{font-size:clamp(17px,4vw,25px);font-weight:800;letter-spacing:-.06em}.brand span{color:var(--green)}.version{color:var(--muted);font-size:11px;white-space:nowrap}.panel{background:var(--panel);border:1px solid var(--line);border-radius:19px;overflow:hidden;box-shadow:0 18px 65px #0007}.bar{display:flex;gap:7px;align-items:center;padding:14px 18px;background:#0d1319;border-bottom:1px solid var(--line);font-size:11px;color:var(--muted)}.dot{width:9px;height:9px;border-radius:50%;background:#ff6577}.dot:nth-child(2){background:#f2bf57}.dot:nth-child(3){background:var(--green)}.bar span:last-child{margin-left:auto}.content{padding:clamp(17px,5vw,32px)}.status{display:flex;align-items:center;justify-content:space-between;font-size:12px;gap:10px;color:var(--muted)}#state{color:var(--green);font-weight:bold}.indicator{display:inline-block;width:8px;height:8px;background:currentColor;border-radius:50%;margin-right:7px;box-shadow:0 0 12px currentColor}.time{font-size:clamp(65px,18vw,112px);text-align:center;letter-spacing:-.075em;line-height:1.2;font-weight:700;font-variant-numeric:tabular-nums;color:var(--green);text-shadow:0 0 30px #57f8a625;margin:16px 0 1px}.timer-label{text-align:center;color:var(--muted);font-size:11px;letter-spacing:.2em;margin-bottom:20px}.track{height:6px;border-radius:10px;background:#25323b;overflow:hidden;margin-bottom:26px}.progress{height:100%;width:100%;background:var(--green);border-radius:10px;transition:width .2s linear}.setting{display:flex;align-items:center;justify-content:space-between;font-size:13px;gap:8px}.setting output{font-size:18px;color:var(--green);font-weight:bold}input[type=range]{width:100%;accent-color:var(--green);height:34px;margin:5px 0 0;cursor:pointer}.limits{display:flex;justify-content:space-between;font-size:10px;color:var(--muted);margin-bottom:20px}button{font:inherit;cursor:pointer;touch-action:manipulation;border-radius:11px;min-height:48px;transition:filter .15s,transform .15s}button:active{transform:scale(.98)}button:focus-visible,input:focus-visible{outline:2px solid #fff;outline-offset:4px}button:disabled,input:disabled{opacity:.45;cursor:not-allowed}.press{display:block;width:100%;padding:21px 12px;border:1px solid #9effc7;background:var(--green);color:#08251a;font-size:clamp(25px,7vw,38px);font-weight:900;letter-spacing:.07em;box-shadow:0 0 28px #57f8a61b}.press small{display:block;font-size:10px;letter-spacing:.09em;margin-top:5px;font-weight:600}.sleep{display:block;width:100%;margin-top:12px;border:1px solid #354550;background:#17212a;color:#c1d1dc;font-size:13px;font-weight:700;padding:12px}.log{margin-top:24px;border-top:1px dashed var(--line);padding-top:14px;font-size:11px;line-height:1.6;color:var(--muted);overflow-wrap:anywhere}.log b{color:var(--green)}footer{font-size:11px;color:var(--muted);text-align:center;line-height:1.6;margin-top:16px}.alarm #state,.alarm .time{color:var(--red)}.alarm .panel{border-color:var(--red);animation:pulse 1.4s ease-in-out infinite}.alarm .progress{background:var(--red)}.alarm .press{opacity:.45}.alarm .sleep{border-color:var(--red);color:var(--red)}@keyframes pulse{50%{box-shadow:0 0 42px #ff66774a}}@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}dialog{width:min(92vw,460px);background:#101820;border:1px solid #465969;border-radius:16px;padding:24px;color:var(--fg);font-family:var(--mono);box-shadow:0 25px 100px #000b}dialog::backdrop{background:#03070bdd;backdrop-filter:blur(4px)}dialog h2{margin:0 0 10px;font-size:18px;color:var(--green)}dialog p{font-size:13px;line-height:1.5;color:var(--muted)}.equation{font-size:clamp(30px,8vw,48px);font-weight:800;text-align:center;padding:18px 0;color:var(--fg)}.answers{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.answers button{background:#1b2b35;color:var(--green);border:1px solid #3a5660;font-weight:bold;font-size:clamp(16px,5vw,22px);padding:10px 4px}#feedback{min-height:22px;color:var(--red);font-size:12px}.cancel{width:100%;border:1px solid var(--line);background:transparent;color:var(--muted)}
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex,nofollow,noarchive">
+  <meta name="theme-color" content="#0a0e13">
+  <title>anti-dodo.zinzin</title>
+
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #0a0e13;
+      --panel: #10171e;
+      --line: #253440;
+      --fg: #dce9ef;
+      --muted: #91a5b4;
+      --green: #57f8a6;
+      --red: #ff6677;
+      --mono: ui-monospace,SFMono-Regular,Consolas,'Liberation Mono',monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100svh;
+      background: radial-gradient(ellipse at 50% 0,#15252c,transparent 65%),var(--bg);
+      color: var(--fg);
+      font-family: var(--mono);
+      display: grid;
+      place-items: center;
+      padding: 24px 16px;
+    }
+
+    main {
+      width: min(100%,570px);
+    }
+
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin: 0 0 16px;
+    }
+
+    .brand {
+      font-size: clamp(17px,4vw,25px);
+      font-weight: 800;
+      letter-spacing: -.06em;
+    }
+
+    .brand span {
+      color: var(--green);
+    }
+
+    .version {
+      color: var(--muted);
+      font-size: 11px;
+      white-space: nowrap;
+    }
+
+    .panel {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 19px;
+      overflow: hidden;
+      box-shadow: 0 18px 65px #0007;
+    }
+
+    .bar {
+      display: flex;
+      gap: 7px;
+      align-items: center;
+      padding: 14px 18px;
+      background: #0d1319;
+      border-bottom: 1px solid var(--line);
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: #ff6577;
+    }
+
+    .dot:nth-child(2) {
+      background: #f2bf57;
+    }
+
+    .dot:nth-child(3) {
+      background: var(--green);
+    }
+
+    .bar span:last-child {
+      margin-left: auto;
+    }
+
+    .content {
+      padding: clamp(17px,5vw,32px);
+    }
+
+    .status {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+      gap: 10px;
+      color: var(--muted);
+    }
+
+    #state {
+      color: var(--green);
+      font-weight: bold;
+    }
+
+    .indicator {
+      display: inline-block;
+      width: 8px;
+      height: 8px;
+      background: currentColor;
+      border-radius: 50%;
+      margin-right: 7px;
+      box-shadow: 0 0 12px currentColor;
+    }
+
+    .time {
+      font-size: clamp(65px,18vw,112px);
+      text-align: center;
+      letter-spacing: -.075em;
+      line-height: 1.2;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      color: var(--green);
+      text-shadow: 0 0 30px #57f8a625;
+      margin: 16px 0 1px;
+    }
+
+    .timer-label {
+      text-align: center;
+      color: var(--muted);
+      font-size: 11px;
+      letter-spacing: .2em;
+      margin-bottom: 20px;
+    }
+
+    .track {
+      height: 6px;
+      border-radius: 10px;
+      background: #25323b;
+      overflow: hidden;
+      margin-bottom: 26px;
+    }
+
+    .progress {
+      height: 100%;
+      width: 100%;
+      background: var(--green);
+      border-radius: 10px;
+      transition: width .2s linear;
+    }
+
+    .setting {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 13px;
+      gap: 8px;
+    }
+
+    .setting output {
+      font-size: 18px;
+      color: var(--green);
+      font-weight: bold;
+    }
+
+    input[type=range] {
+      width: 100%;
+      accent-color: var(--green);
+      height: 34px;
+      margin: 5px 0 0;
+      cursor: pointer;
+    }
+
+    .limits {
+      display: flex;
+      justify-content: space-between;
+      font-size: 10px;
+      color: var(--muted);
+      margin-bottom: 20px;
+    }
+
+    button {
+      font: inherit;
+      cursor: pointer;
+      touch-action: manipulation;
+      border-radius: 11px;
+      min-height: 48px;
+      transition: filter .15s,transform .15s;
+    }
+
+    button:active {
+      transform: scale(.98);
+    }
+
+    button:focus-visible,input:focus-visible {
+      outline: 2px solid #fff;
+      outline-offset: 4px;
+    }
+
+    button:disabled,input:disabled {
+      opacity: .45;
+      cursor: not-allowed;
+    }
+
+    .press {
+      display: block;
+      width: 100%;
+      padding: 21px 12px;
+      border: 1px solid #9effc7;
+      background: var(--green);
+      color: #08251a;
+      font-size: clamp(25px,7vw,38px);
+      font-weight: 900;
+      letter-spacing: .07em;
+      box-shadow: 0 0 28px #57f8a61b;
+    }
+
+    .press small {
+      display: block;
+      font-size: 10px;
+      letter-spacing: .09em;
+      margin-top: 5px;
+      font-weight: 600;
+    }
+
+    .sleep {
+      display: block;
+      width: 100%;
+      margin-top: 12px;
+      border: 1px solid #354550;
+      background: #17212a;
+      color: #c1d1dc;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 12px;
+    }
+
+    .log {
+      margin-top: 24px;
+      border-top: 1px dashed var(--line);
+      padding-top: 14px;
+      font-size: 11px;
+      line-height: 1.6;
+      color: var(--muted);
+      overflow-wrap: anywhere;
+    }
+
+    .log b {
+      color: var(--green);
+    }
+
+    footer {
+      font-size: 11px;
+      color: var(--muted);
+      text-align: center;
+      line-height: 1.6;
+      margin-top: 16px;
+    }
+
+    .alarm #state,.alarm .time {
+      color: var(--red);
+    }
+
+    .alarm .panel {
+      border-color: var(--red);
+      animation: pulse 1.4s ease-in-out infinite;
+    }
+
+    .alarm .progress {
+      background: var(--red);
+    }
+
+    .alarm .press {
+      opacity: .45;
+    }
+
+    .alarm .sleep {
+      border-color: var(--red);
+      color: var(--red);
+    }
+
+    @keyframes pulse {
+      50% {
+        box-shadow: 0 0 42px #ff66774a;
+      }
+    }
+
+    @media(prefers-reduced-motion:reduce) {
+      *,*::before,*::after {
+        animation: none!important;
+        transition: none!important;
+      }
+    }
+
+    dialog {
+      width: min(92vw,460px);
+      background: #101820;
+      border: 1px solid #465969;
+      border-radius: 16px;
+      padding: 24px;
+      color: var(--fg);
+      font-family: var(--mono);
+      box-shadow: 0 25px 100px #000b;
+    }
+
+    dialog::backdrop {
+      background: #03070bdd;
+      backdrop-filter: blur(4px);
+    }
+
+    dialog h2 {
+      margin: 0 0 10px;
+      font-size: 18px;
+      color: var(--green);
+    }
+
+    dialog p {
+      font-size: 13px;
+      line-height: 1.5;
+      color: var(--muted);
+    }
+
+    .equation {
+      font-size: clamp(30px,8vw,48px);
+      font-weight: 800;
+      text-align: center;
+      padding: 18px 0;
+      color: var(--fg);
+    }
+
+    .answers {
+      display: grid;
+      grid-template-columns: repeat(3,1fr);
+      gap: 8px;
+    }
+
+    .answers button {
+      background: #1b2b35;
+      color: var(--green);
+      border: 1px solid #3a5660;
+      font-weight: bold;
+      font-size: clamp(16px,5vw,22px);
+      padding: 10px 4px;
+    }
+
+    #feedback {
+      min-height: 22px;
+      color: var(--red);
+      font-size: 12px;
+    }
+
+    .cancel {
+      width: 100%;
+      border: 1px solid var(--line);
+      background: transparent;
+      color: var(--muted);
+    }
+  </style>
 </head>
-<body><main><header><div class="brand"><span>&gt;_</span> anti-dodo<span>.zinzin</span></div><div class="version">v1.0 / LOCAL</div></header>
-<section class="panel"><div class="bar"><i class="dot"></i><i class="dot"></i><i class="dot"></i><span>watchdog.sh</span><span>PID 0007</span></div><div class="content">
-<div class="status"><span id="state" role="status"><i class="indicator"></i>STANDBY</span><span id="resets">RESET: 000</span></div>
-<div class="time" id="clock" role="timer" aria-label="Temps restant">07:00</div><div class="timer-label">TIME UNTIL ZINZIN</div><div class="track" aria-hidden="true"><div class="progress" id="progress"></div></div>
-<div class="setting"><label for="duration">// intervalle de veille</label><output id="minutes" for="duration">07 min</output></div><input id="duration" type="range" min="1" max="60" step="1" value="7"><div class="limits"><span>1 min</span><span>60 min</span></div>
-<button class="press" id="press">PRESS ME<small id="pressSub">[ START / RESET TIMER ]</small></button><button class="sleep" id="sleep">CHUT ZINZIN DORS 💤</button>
-<div class="log" aria-live="polite"><b>root@zinzin:~$</b> <span id="log">watchdog prêt. Appuie sur PRESS ME pour démarrer.</span></div></div></section>
-<footer>100 % local · aucun compte · aucun transfert de données<br>Garde cette page ouverte, écran allumé et volume audible.</footer></main>
-<dialog id="challenge" aria-labelledby="challengeTitle"><h2 id="challengeTitle">&gt; sudo systemctl stop zinzin</h2><p>Authentification anti-dodo : choisis le bon résultat.</p><div class="equation" id="equation"></div><div class="answers" id="answers"></div><p id="feedback" role="status"></p><button class="cancel" id="cancel">ANNULER / CONTINUER</button></dialog>
-<script>
-'use strict';
-const $=id=>document.getElementById(id), pad=n=>String(n).padStart(2,'0');
-const slider=$('duration'), dialog=$('challenge');
-let duration=7, state='idle', deadline=0, resetCount=0, context=null, bellLoop=null, wake=null, answer=0, previous='', voices=new Set();
-try{const saved=Number(localStorage.getItem('zinzin-duration'));if(Number.isInteger(saved)&&saved>=1&&saved<=60)duration=saved}catch{}
-slider.value=duration;
-function log(s){$('log').textContent=s}
-function show(){const left=state==='alarm'?0:state==='running'?Math.max(0,deadline-Date.now()):duration*60000;const seconds=Math.ceil(left/1000);$('clock').textContent=pad(Math.floor(seconds/60))+':'+pad(seconds%60);$('minutes').textContent=pad(duration)+' min';$('progress').style.width=(100*Math.min(1,left/(duration*60000)))+'%';$('state').innerHTML='<i class="indicator"></i>'+({idle:'STANDBY',running:'WATCHDOG ACTIVE',alarm:'ALARM / WAKE UP',stopped:'ZINZIN ENDORMI'}[state]);$('resets').textContent='RESET: '+String(resetCount).padStart(3,'0');document.body.classList.toggle('alarm',state==='alarm');$('press').disabled=state==='alarm';slider.disabled=state==='alarm';$('sleep').disabled=state==='idle'||state==='stopped';$('pressSub').textContent=state==='running'?'[ RESET TO '+pad(duration)+':00 ]':state==='alarm'?'[ AUTHENTIFICATION REQUISE ]':'[ START / RESET TIMER ]';document.title=state==='alarm'?'🔔 RÉVEIL ! anti-dodo.zinzin':'anti-dodo.zinzin'}
-async function unlockAudio(){try{const Audio=window.AudioContext||window.webkitAudioContext;if(!Audio)throw Error('audio');if(!context)context=new Audio();await context.resume();if(context.state!=='running')throw Error('audio suspendu');return true}catch{return false}}
-async function keepAwake(){if(!('wakeLock'in navigator)||document.visibilityState!=='visible'||!['running','alarm'].includes(state)||wake)return;try{const lock=await navigator.wakeLock.request('screen');if(!['running','alarm'].includes(state)){await lock.release();return}if(wake){await lock.release();return}wake=lock;lock.addEventListener('release',()=>{if(wake===lock)wake=null})}catch{}}
-function releaseAwake(){const lock=wake;wake=null;if(lock)lock.release().catch(()=>{})}
-function ring(){if(!context||context.state!=='running')return;const start=context.currentTime+.015;for(let i=0;i<8;i++){const t=start+i*.105,base=i%2?1090:845;for(const [ratio,amp,decay] of [[1,.13,.24],[1.53,.08,.19],[2.13,.052,.13],[3.91,.025,.065]]){const osc=context.createOscillator(),gain=context.createGain();osc.type='sine';osc.frequency.value=base*ratio;gain.gain.setValueAtTime(.0001,t);gain.gain.exponentialRampToValueAtTime(amp,t+.002);gain.gain.exponentialRampToValueAtTime(.0001,t+decay);osc.connect(gain);gain.connect(context.destination);voices.add(osc);osc.onended=()=>{voices.delete(osc);osc.disconnect();gain.disconnect()};osc.start(t);osc.stop(t+decay+.01)}}}
-function startBell(){if(bellLoop!==null)return;ring();bellLoop=setInterval(ring,1000)}
-function stopBell(){if(bellLoop!==null){clearInterval(bellLoop);bellLoop=null}for(const voice of voices){try{voice.stop()}catch{}}voices.clear()}
-function tick(){if(state==='running'&&Date.now()>=deadline){state='alarm';log('TIMEOUT ! Réponds au défi pour couper la sonnerie.');startBell();if(context?.state!=='running')log('TIMEOUT ! Son bloqué par le navigateur : touche CHUT ZINZIN DORS.');try{navigator.vibrate?.([200,100,200,100,200])}catch{}}show()}
-$('press').addEventListener('click',async()=>{tick();if(state==='alarm')return;const audio=unlockAudio();if(state==='running')resetCount++;else resetCount=0;state='running';deadline=Date.now()+duration*60000;log('watchdog réarmé pour '+duration+' min.');show();keepAwake();if(!await audio&&state==='running')log('Attention : audio indisponible. Réessaie PRESS ME.')});
-slider.addEventListener('input',()=>{tick();if(state==='alarm'){slider.value=duration;return}duration=Number(slider.value);try{localStorage.setItem('zinzin-duration',String(duration))}catch{}if(state==='running')deadline=Date.now()+duration*60000;log('intervalle configuré : '+duration+' min.');show()});
-const rand=(min,max)=>Math.floor(Math.random()*(max-min+1))+min;
-function newChallenge(){let a,b,key;do{a=rand(10,99);b=rand(10,99);key=[a,b].sort((x,y)=>x-y).join('x')}while(key===previous);previous=key;answer=a*b;$('equation').textContent=a+' × '+b+' = ?';const choices=new Set([answer]);while(choices.size<3){const delta=[a,b,10,20,100][rand(0,4)]*rand(1,3)*(rand(0,1)?1:-1);if(answer+delta>0)choices.add(answer+delta)}const list=[...choices];for(let i=list.length-1;i>0;i--){const j=rand(0,i);[list[i],list[j]]=[list[j],list[i]]}$('answers').replaceChildren();for(const n of list){const btn=document.createElement('button');btn.textContent=n;btn.addEventListener('click',()=>{if(n===answer){state='stopped';deadline=0;stopBell();releaseAwake();try{navigator.vibrate?.(0)}catch{}dialog.close();log('authentification réussie. Bonne nuit, zinzin.');show()}else{$('feedback').textContent='ERREUR // Nouveau calcul.';newChallenge();$('answers').firstElementChild.focus()}});$('answers').append(btn)}}
-$('sleep').addEventListener('click',()=>{if(!['running','alarm'].includes(state))return;unlockAudio().then(ok=>{if(ok&&state==='alarm')startBell()});$('feedback').textContent='';newChallenge();dialog.showModal()});$('cancel').addEventListener('click',()=>dialog.close());
-document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'){tick();keepAwake()}});window.addEventListener('pageshow',tick);setInterval(tick,200);show();
-</script></body></html>
+<body>
+  <main>
+    <header>
+      <div class="brand"><span>&gt;_</span> anti-dodo<span>.zinzin</span></div>
+      <div class="version">v1.0 / LOCAL</div>
+    </header>
+
+    <section class="panel">
+      <div class="bar">
+        <i class="dot"></i>
+        <i class="dot"></i>
+        <i class="dot"></i>
+        <span>watchdog.sh</span>
+        <span>PID 0007</span>
+      </div>
+
+      <div class="content">
+        <div class="status">
+          <span id="state" role="status"><i class="indicator"></i>STANDBY</span>
+          <span id="resets">RESET: 000</span>
+        </div>
+
+        <div class="time" id="clock" role="timer" aria-label="Temps restant">07:00</div>
+        <div class="timer-label">TIME UNTIL ZINZIN</div>
+
+        <div class="track" aria-hidden="true">
+          <div class="progress" id="progress"></div>
+        </div>
+
+        <div class="setting">
+          <label for="duration">// intervalle de veille</label>
+          <output id="minutes" for="duration">07 min</output>
+        </div>
+
+        <input id="duration" type="range" min="1" max="60" step="1" value="7">
+
+        <div class="limits">
+          <span>1 min</span>
+          <span>60 min</span>
+        </div>
+
+        <button class="press" id="press">PRESS ME<small id="pressSub">[ START / RESET TIMER ]</small></button>
+        <button class="sleep" id="sleep">CHUT ZINZIN DORS 💤</button>
+
+        <div class="log" aria-live="polite">
+          <b>root@zinzin:~$</b> <span id="log">watchdog prêt. Appuie sur PRESS ME pour démarrer.</span>
+        </div>
+      </div>
+    </section>
+
+    <footer>100 % local · aucun compte · aucun transfert de données<br>Garde cette page ouverte, écran allumé et volume audible.</footer>
+  </main>
+
+  <dialog id="challenge" aria-labelledby="challengeTitle">
+    <h2 id="challengeTitle">&gt; sudo systemctl stop zinzin</h2>
+    <p>Authentification anti-dodo : choisis le bon résultat.</p>
+    <div class="equation" id="equation"></div>
+    <div class="answers" id="answers"></div>
+    <p id="feedback" role="status"></p>
+    <button class="cancel" id="cancel">ANNULER / CONTINUER</button>
+  </dialog>
+
+  <script>
+    'use strict';
+
+    const $ = id => document.getElementById(id);
+    const pad = n => String(n).padStart(2, '0');
+
+    const slider = $('duration');
+    const dialog = $('challenge');
+
+    let duration = 7;
+    let state = 'idle';
+    let deadline = 0;
+    let resetCount = 0;
+    let context = null;
+    let bellLoop = null;
+    let wake = null;
+    let answer = 0;
+    let previous = '';
+    let voices = new Set();
+
+    // Configuration locale
+    try {
+      const saved = Number(localStorage.getItem('zinzin-duration'));
+
+      if (Number.isInteger(saved) && saved >= 1 && saved <= 60) {
+        duration = saved;
+      }
+    } catch {}
+
+    slider.value = duration;
+
+    // Affichage de la minuterie
+    function log(s) {
+      $('log').textContent = s;
+    }
+
+    function show() {
+      const left = state === 'alarm'
+        ? 0
+        : state === 'running'
+          ? Math.max(0, deadline - Date.now())
+          : duration * 60000;
+
+      const seconds = Math.ceil(left / 1000);
+
+      $('clock').textContent = pad(Math.floor(seconds / 60)) + ':' + pad(seconds % 60);
+      $('minutes').textContent = pad(duration) + ' min';
+      $('progress').style.width = (100 * Math.min(1, left / (duration * 60000))) + '%';
+
+      $('state').innerHTML = '<i class="indicator"></i>' + ({
+        idle: 'STANDBY',
+        running: 'WATCHDOG ACTIVE',
+        alarm: 'ALARM / WAKE UP',
+        stopped: 'ZINZIN ENDORMI'
+      }[state]);
+
+      $('resets').textContent = 'RESET: ' + String(resetCount).padStart(3, '0');
+      document.body.classList.toggle('alarm', state === 'alarm');
+
+      $('press').disabled = state === 'alarm';
+      slider.disabled = state === 'alarm';
+      $('sleep').disabled = state === 'idle' || state === 'stopped';
+
+      $('pressSub').textContent = state === 'running'
+        ? '[ RESET TO ' + pad(duration) + ':00 ]'
+        : state === 'alarm'
+          ? '[ AUTHENTIFICATION REQUISE ]'
+          : '[ START / RESET TIMER ]';
+
+      document.title = state === 'alarm'
+        ? '🔔 RÉVEIL ! anti-dodo.zinzin'
+        : 'anti-dodo.zinzin';
+    }
+
+    // Audio et maintien de l'écran allumé
+    async function unlockAudio() {
+      try {
+        const Audio = window.AudioContext || window.webkitAudioContext;
+
+        if (!Audio) throw Error('audio');
+        if (!context) context = new Audio();
+
+        await context.resume();
+
+        if (context.state !== 'running') throw Error('audio suspendu');
+
+        return true;
+      } catch {
+        return false;
+      }
+    }
+
+    async function keepAwake() {
+      if (
+        !('wakeLock' in navigator) ||
+        document.visibilityState !== 'visible' ||
+        !['running', 'alarm'].includes(state) ||
+        wake
+      ) return;
+
+      try {
+        const lock = await navigator.wakeLock.request('screen');
+
+        if (!['running', 'alarm'].includes(state)) {
+          await lock.release();
+          return;
+        }
+
+        if (wake) {
+          await lock.release();
+          return;
+        }
+
+        wake = lock;
+
+        lock.addEventListener('release', () => {
+          if (wake === lock) wake = null;
+        });
+      } catch {}
+    }
+
+    function releaseAwake() {
+      const lock = wake;
+      wake = null;
+
+      if (lock) lock.release().catch(() => {});
+    }
+
+    // Synthèse sonore du réveil mécanique
+    function ring() {
+      if (!context || context.state !== 'running') return;
+
+      const start = context.currentTime + .015;
+
+      for (let i = 0; i < 8; i++) {
+        const t = start + i * .105;
+        const base = i % 2 ? 1090 : 845;
+
+        for (const [ratio, amp, decay] of [
+          [1, .13, .24],
+          [1.53, .08, .19],
+          [2.13, .052, .13],
+          [3.91, .025, .065]
+        ]) {
+          const osc = context.createOscillator();
+          const gain = context.createGain();
+
+          osc.type = 'sine';
+          osc.frequency.value = base * ratio;
+
+          gain.gain.setValueAtTime(.0001, t);
+          gain.gain.exponentialRampToValueAtTime(amp, t + .002);
+          gain.gain.exponentialRampToValueAtTime(.0001, t + decay);
+
+          osc.connect(gain);
+          gain.connect(context.destination);
+
+          voices.add(osc);
+
+          osc.onended = () => {
+            voices.delete(osc);
+            osc.disconnect();
+            gain.disconnect();
+          };
+
+          osc.start(t);
+          osc.stop(t + decay + .01);
+        }
+      }
+    }
+
+    function startBell() {
+      if (bellLoop !== null) return;
+
+      ring();
+      bellLoop = setInterval(ring, 1000);
+    }
+
+    function stopBell() {
+      if (bellLoop !== null) {
+        clearInterval(bellLoop);
+        bellLoop = null;
+      }
+
+      for (const voice of voices) {
+        try {
+          voice.stop();
+        } catch {}
+      }
+
+      voices.clear();
+    }
+
+    // Décompte et déclenchement de l'alarme
+    function tick() {
+      if (state === 'running' && Date.now() >= deadline) {
+        state = 'alarm';
+        log('TIMEOUT ! Réponds au défi pour couper la sonnerie.');
+        startBell();
+
+        if (context?.state !== 'running') {
+          log('TIMEOUT ! Son bloqué par le navigateur : touche CHUT ZINZIN DORS.');
+        }
+
+        try {
+          navigator.vibrate?.([200, 100, 200, 100, 200]);
+        } catch {}
+      }
+
+      show();
+    }
+
+    $('press').addEventListener('click', async () => {
+      tick();
+
+      if (state === 'alarm') return;
+
+      const audio = unlockAudio();
+
+      if (state === 'running') resetCount++;
+      else resetCount = 0;
+
+      state = 'running';
+      deadline = Date.now() + duration * 60000;
+
+      log('watchdog réarmé pour ' + duration + ' min.');
+      show();
+      keepAwake();
+
+      if (!await audio && state === 'running') {
+        log('Attention : audio indisponible. Réessaie PRESS ME.');
+      }
+    });
+
+    slider.addEventListener('input', () => {
+      tick();
+
+      if (state === 'alarm') {
+        slider.value = duration;
+        return;
+      }
+
+      duration = Number(slider.value);
+
+      try {
+        localStorage.setItem('zinzin-duration', String(duration));
+      } catch {}
+
+      if (state === 'running') deadline = Date.now() + duration * 60000;
+
+      log('intervalle configuré : ' + duration + ' min.');
+      show();
+    });
+
+    // Défi de multiplication
+    const rand = (min, max) => Math.floor(Math.random() * (max - min + 1)) + min;
+
+    function newChallenge() {
+      let a, b, key;
+
+      do {
+        a = rand(10, 99);
+        b = rand(10, 99);
+        key = [a, b].sort((x, y) => x - y).join('x');
+      } while (key === previous);
+
+      previous = key;
+      answer = a * b;
+      $('equation').textContent = a + ' × ' + b + ' = ?';
+
+      const choices = new Set([answer]);
+
+      while (choices.size < 3) {
+        const delta = [a, b, 10, 20, 100][rand(0, 4)]
+          * rand(1, 3)
+          * (rand(0, 1) ? 1 : -1);
+
+        if (answer + delta > 0) choices.add(answer + delta);
+      }
+
+      const list = [...choices];
+
+      for (let i = list.length - 1; i > 0; i--) {
+        const j = rand(0, i);
+        [list[i], list[j]] = [list[j], list[i]];
+      }
+
+      $('answers').replaceChildren();
+
+      for (const n of list) {
+        const btn = document.createElement('button');
+        btn.textContent = n;
+
+        btn.addEventListener('click', () => {
+          if (n === answer) {
+            state = 'stopped';
+            deadline = 0;
+            stopBell();
+            releaseAwake();
+
+            try {
+              navigator.vibrate?.(0);
+            } catch {}
+
+            dialog.close();
+            log('authentification réussie. Bonne nuit, zinzin.');
+            show();
+          } else {
+            $('feedback').textContent = 'ERREUR // Nouveau calcul.';
+            newChallenge();
+            $('answers').firstElementChild.focus();
+          }
+        });
+
+        $('answers').append(btn);
+      }
+    }
+
+    $('sleep').addEventListener('click', () => {
+      if (!['running', 'alarm'].includes(state)) return;
+
+      unlockAudio().then(ok => {
+        if (ok && state === 'alarm') startBell();
+      });
+
+      $('feedback').textContent = '';
+      newChallenge();
+      dialog.showModal();
+    });
+
+    $('cancel').addEventListener('click', () => dialog.close());
+
+    // Initialisation et gestion de la visibilité
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState === 'visible') {
+        tick();
+        keepAwake();
+      }
+    });
+
+    window.addEventListener('pageshow', tick);
+    setInterval(tick, 200);
+    show();
+  </script>
+</body>
+</html>
 <!-- Initial deployment -->
